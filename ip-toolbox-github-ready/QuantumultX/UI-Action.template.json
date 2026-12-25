@@ -1,9 +1,0 @@
-{
-  "name": "IP 检测工具箱 Pro (QX)",
-  "description": "RikkaSaiko1 的 Loon IP 检测工具箱 Pro 的 Quantumult X 转制版。先替换 YOUR_GITHUB_USER / YOUR_REPO。",
-  "task": [
-    "event-interaction https://raw.githubusercontent.com/YOUR_GITHUB_USER/YOUR_REPO/main/QuantumultX/Scripts/ip-purity.qx.js, tag=IP纯净度检测, enabled=true",
-    "event-interaction https://raw.githubusercontent.com/YOUR_GITHUB_USER/YOUR_REPO/main/QuantumultX/Scripts/ip-purity-unlock.qx.js, tag=IP解锁能力检测, enabled=true",
-    "event-interaction https://raw.githubusercontent.com/YOUR_GITHUB_USER/YOUR_REPO/main/QuantumultX/Scripts/ip-purity-route.qx.js, tag=入口落地查询, enabled=true"
-  ]
-}
