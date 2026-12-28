@@ -13,9 +13,10 @@
 # 请取消当前添加，改去「重写 → 引用」。正确页面是「资源标签／插入资源／自动更新／资源路径／资源解析器」。
 #
 # 【资源路径必须填 raw 正文地址，不要填 github.com 的 blob 网页地址】
-# 正确：https://raw.githubusercontent.com/zhizhuo78911/zhumy78911-QuantumultX/refs/heads/main/zhangshangyingxionglianmeng.rewrite
+# 正确：https://raw.githubusercontent.com/zhizhuo78911/zhumy78911-QuantumultX/main/zhangshangyingxionglianmeng.rewrite
 # 错误：https://github.com/zhizhuo78911/zhumy78911-QuantumultX/blob/main/zhangshangyingxionglianmeng.rewrite
 # 填 blob 地址会下载到 HTML，QX 报 Invalid Line <!DOCTYPE html>；资源解析器关闭即可。
+# 也不要把本仓库的 .list（分流）或其他 .md 说明文件当地址；重写只填上面这一条 .rewrite 的 raw 地址。
 
 # ==================== 一、开屏广告下发接口（本次抓包实际请求） ====================
 # 请求：GET https://mlol.qt.qq.com/go/recommend/platflashbox?version=...
