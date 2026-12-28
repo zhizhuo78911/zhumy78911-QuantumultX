@@ -9,6 +9,11 @@
 # 【用法】QX → 设置 → 重写 → 引用 → 右上角 + → 填本文件 raw 地址
 # 【前提】安装并信任 MITM 证书 + 打开「MITM 解密」，否则完全不生效
 # 本文件只能加到「重写 → 引用」，不要加到「分流 → 引用」。
+#
+# 【资源路径必须填 raw 正文地址，不要填 github.com 的 blob 网页地址】
+# 正确：https://raw.githubusercontent.com/zhizhuo78911/zhumy78911-QuantumultX/refs/heads/main/zhangshangyingxionglianmeng.rewrite
+# 错误：https://github.com/zhizhuo78911/zhumy78911-QuantumultX/blob/main/zhangshangyingxionglianmeng.rewrite
+# 填 blob 地址会下载到 HTML，QX 报 Invalid Line <!DOCTYPE html>；资源解析器关闭即可。
 
 # ==================== 一、开屏广告下发接口（本次抓包实际请求） ====================
 # 请求：GET https://mlol.qt.qq.com/go/recommend/platflashbox?version=...
