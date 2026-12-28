@@ -48,4 +48,4 @@
 # ads.privacy.qq.com/optout/get_status 只是隐私开关状态查询，不拦。
 
 # ==================== MITM 解密主机名 ====================
-hostname = mlol.qt.qq.com, us.l.qq.com, ossweb-img.qq.com昨天
+hostname = mlol.qt.qq.com, us.l.qq.com, ossweb-img.qq.com
