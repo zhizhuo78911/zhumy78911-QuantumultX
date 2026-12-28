@@ -1,5 +1,5 @@
 # 国内网站 · 中国大陆 ASN 直连规则（Quantumult X 原生分流）
-# 名称：国内网站
+# 名称：国内网站  策略偏好  DIRECT
 # 用途：按在中国大陆注册/运营的自治系统（ASN）分流，命中的连接使用 direct 直连。
 #
 # 上游：https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list
