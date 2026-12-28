@@ -1,0 +1,41 @@
+# 掌上英雄联盟 · 去开屏广告（Quantumult X 远程重写）
+#
+# 用法：QX → 设置 → 重写 → 引用 → 右上角 + → 粘贴本文件 raw 地址。
+# 必须打开「重写」和「MITM 解密」，并已安装、信任 Quantumult X 的证书。
+# 本文件是重写文件，不含 [rewrite_local] 小节标题；不要填到「分流 → 引用」。
+#
+# 抓包：quantumult-x-2026-12-28-220301.har（QX 1.10.0，QTL/12.11.0）。
+#
+# 【定位依据】
+# 开屏由 App 自有接口 mlol.qt.qq.com/go/recommend/platflashbox 下发。它与
+# 登录、资讯、战绩共用主域名，不能整域拦截。公开接口响应包含 start_src_url、
+# start_jump_url、start_md5、max_show_splash_times、ams_status 等开屏素材字段。
+# HAR 中该请求已经是 HTTP 200 / 0 字节（响应头只有 Content-Length、Connection，
+# 符合被其他重写提前合成响应的特征），因此这里用 reject-200 复现客户端已经
+# 接受的“无素材”空响应，不修改其他业务接口，也不依赖脚本或第三方服务。
+
+# ==================== 一、开屏下发接口（本次抓包直接定位） ====================
+^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend\/platflashbox\/?(?:\?|$) url reject-200
+
+# ==================== 二、开屏素材兜底（公开规则佐证，HAR 中未直接出现） ====================
+# 来源：fmz200/wool_scripts 的 QuantumultX/rewrite/split/partZ/ZhangShangLOL.snippet
+# 以及该仓库的 Loon/Surge 同款规则，原注释将其标为「开屏广告」。
+# 本次 HAR 没有录到它们，可能是当时没有展示动态素材，或素材来自缓存/旧规则。
+# 两条仅处理腾讯广告的公开开屏入口，作为新素材/换量时的补充。
+^https?:\/\/us\.l\.qq\.com\/exapp\/?(?:\?|$) url reject-200
+^https?:\/\/ossweb-img\.qq\.com\/upload\/adw\/image\/[0-9]{3}\/20[0-9]{6}\/[a-z0-9]{32}\.(?:jpe?g|png) url reject-200
+
+# ==================== 刻意不拦截的接口 ====================
+# go/recommend/platstrongshell：推广弹窗接口，不是开屏；本次抓包同样已是 0 字节。
+# go/recommend/floatbox、go/recommend/platbanner：浮层/运营横幅；公开实测
+#   platbanner 会返回正常活动卡片（isAmsAd=false），不属于本次“仅去开屏”的范围。
+# mlol_news/recommend_feeds、auth、account、game、chat 等其他 mlol 接口：完全不匹配。
+# ads.privacy.qq.com/optout/get_status：仅个性化广告开关状态，不是广告下发。
+#
+# 注意：us.l.qq.com、ossweb-img.qq.com 是腾讯共享域名，上面的兜底规则只匹配
+# 腾讯开屏广告的路径/文件名。如果只要最小权限，可把“二”的两条规则连同下面对应
+# 主机名一起删掉，仅保留 mlol.qt.qq.com；若其他腾讯 App 的 exapp 功能受影响，
+# 优先注释 us.l.qq.com/exapp 那一条并做真机回归。
+
+# ==================== MITM 解密主机名 ====================
+hostname = mlol.qt.qq.com, us.l.qq.com, ossweb-img.qq.com
