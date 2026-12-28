@@ -1,5 +1,7 @@
-# 掌上英雄联盟 去开屏广告 · 重写规则（Quantumult X）
+# 掌上英雄联盟 去开屏/推广广告 · 重写规则（Quantumult X）
 # 数据来源：quantumult-x-2026-12-28-220301.har（QX 1.10.0，120 条请求 / 17 个域名）
+# 版本：v3 加固。原抓包中 /go/recommend/ 下四个已知广告位均已呈现为 200/0 字节，
+# 上一版仅拦 platflashbox，现补拦 platstrongshell、floatbox、platbanner，覆盖全屏推广。
 #
 # 【写法】按已验证可导入的 yishiyun.rewrite 模板：
 #   只用 ^https?:\/\/... 路径前缀 + url reject；
@@ -18,22 +20,32 @@
 # 填 blob 地址会下载到 HTML，QX 报 Invalid Line <!DOCTYPE html>；资源解析器关闭即可。
 # 也不要把本仓库的 .list（分流）或其他 .md 说明文件当地址；重写只填上面这一条 .rewrite 的 raw 地址。
 
-# ==================== 一、开屏广告下发接口（本次抓包实际请求） ====================
+# ==================== 一、开屏广告下发接口（2026-12-28 抓包实际请求） ====================
 # 请求：GET https://mlol.qt.qq.com/go/recommend/platflashbox?version=...
 # 它与登录、资讯、战绩共用 mlol.qt.qq.com，不能整域拦截，只按开屏接口路径拒绝。
 ^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend\/platflashbox url reject
 
-# ==================== 二、腾讯开屏素材兜底（公开规则佐证，本次 HAR 未直接出现） ====================
+# ==================== 二、同组推广弹窗/浮层/运营位（v3 加固） ====================
+# 连同上面的 platflashbox，这四个接口都在 mlol.qt.qq.com/go/recommend/ 下，并与登录/战绩共用主域名；
+# 因此只按精确路径拦截，不按 mlol.qt.qq.com 整域拦截，也不拦 v2/platactivity。
+# platstrongshell：强提示/推广弹窗；floatbox：浮层；platbanner：运营活动横幅。
+# 原抓包中这三类也都被已有全局规则置空；它们可能以全屏或半屏推广展示。
+# 如只要最小范围，可注释这三行；如仍漏推广，请保留新抓包定位新的具体路径。
+^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend\/platstrongshell url reject
+^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend\/floatbox url reject
+^https?:\/\/mlol\.qt\.qq\.com\/go\/recommend\/platbanner url reject
+
+# ==================== 三、腾讯开屏素材兜底（公开规则佐证，原 HAR 未直接出现） ====================
 # 来源：fmz200/wool_scripts 的 QuantumultX/rewrite/split/partZ/ZhangShangLOL.snippet
 # 只拒绝腾讯开屏入口和 /upload/adw/image/ 广告图片目录。
 # us.l.qq.com、ossweb-img.qq.com 是共享域名；只要最小范围可删掉本段并同步删掉 hostname 里对应域名。
 ^https?:\/\/us\.l\.qq\.com\/exapp url reject
 ^https?:\/\/ossweb-img\.qq\.com\/upload\/adw\/image\/ url reject
 
-# ==================== 三、刻意不拦截 ====================
+# ==================== 四、刻意不拦截 ====================
 # mlol.qt.qq.com 的其他接口、头像、封面、图片 CDN 完全不动。
-# go/recommend/platstrongshell（推广弹窗）、floatbox、platbanner（浮层/运营横幅）不是本次开屏目标，均不拦。
+# 资讯流 recommend_feeds、登录 auth、战绩/账号、聊天、v2/platactivity 均不拦。
 # ads.privacy.qq.com/optout/get_status 只是隐私开关状态查询，不拦。
 
 # ==================== MITM 解密主机名 ====================
-hostname = mlol.qt.qq.com, us.l.qq.com, ossweb-img.qq.com
+hostname = mlol.qt.qq.com, us.l.qq.com, ossweb-img.qq.com昨天
