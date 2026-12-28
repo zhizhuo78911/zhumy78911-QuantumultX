@@ -1,0 +1,41 @@
+# 掌上英雄联盟 · 分流规则（Quantumult X）
+#
+# 用法：QX → 分流 → 引用 → 右上角 + → 粘贴本文件 raw 地址。
+# 配套重写（去开屏的核心，必须另行引用）：
+# https://raw.githubusercontent.com/zhizhuo78911/zhumy78911-QuantumultX/refs/heads/main/zhangshangyingxionglianmeng.rewrite
+#
+# 抓包：quantumult-x-2026-12-28-220301.har
+#       App QTL/12.11.0，120 条请求 / 17 个域名，抓包工具 Quantumult X 1.10.0。
+#
+# 【为什么分流文件里没有 mlol.qt.qq.com】
+# 本次抓包定位到的开屏接口是：
+#   https://mlol.qt.qq.com/go/recommend/platflashbox
+# 它和登录、资讯、战绩、聊天共用 mlol.qt.qq.com。分流规则只能按域名/IP
+# 等连接维度匹配，无法只拦这一个路径；若在这里 reject 整个域名，App 的
+# 正常功能也会一起失效。所以开屏由同仓库的 .rewrite 按精确路径拦截。
+
+# ==================== 腾讯优量汇 / 广点通（原有兜底） ====================
+# 说明：这四条是原文件保留的 SDK 域名兜底，不是本次开屏的命中项。
+# 本次 120 条请求里没有出现任何一条 GDT 广告下发/素材请求。
+host-suffix, gdt.qq.com, reject
+host-suffix, pgdt.gtimg.cn, reject
+host-suffix, adx.qq.com, reject
+host-suffix, e.qq.com, reject
+
+# ==================== 可选（默认关闭） ====================
+# ads.privacy.qq.com 在本次抓包中只返回个性化广告开关状态（OPEN），
+# 是隐私设置查询，不是广告素材；拦它不会去掉开屏，一般无需开启。
+# host-suffix, ads.privacy.qq.com, reject
+
+# 穿山甲：腾讯系 App 通常不用，仅在使用聚合广告 SDK 时按需开启。
+# host-suffix, pangolin-sdk-toutiao.com, reject
+# host-suffix, pglstatp-toutiao.com, reject
+# host-suffix, pangle.io, reject
+# host-suffix, ad.pangle.cn, reject
+
+# ==================== 切勿在分流里整域拦截 ====================
+# mlol.qt.qq.com       主接口，含本次定位到的开屏接口
+# *.qpic.cn / *.myqcloud.com / *.gtimg.cn / *.tgl.qq.com  图片与游戏素材
+# *.video.qq.com       视频播放
+# szmg.qq.com / *.tdm.qq.com / sentry.qt.qq.com / cloud.tgpa.qq.com  埋点、崩溃与安全组件
+# us.l.qq.com / ossweb-img.qq.com  腾讯共享域名，只宜在重写中按具体路径处理
